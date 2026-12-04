@@ -129,15 +129,16 @@ Retorne EXATAMENTE neste formato JSON:
                 tem_site = "Sim" if website and "instagram.com" not in website.lower() else "Não / Só rede social"
                 if not_found:
                     tem_site = "Invisível no Google"
-                requests.post(sheets_url, json={
+                r_sheet = requests.post(sheets_url, json={
                     "empresa": empresa,
                     "cidade": cidade,
                     "nota": analise.get("score", 0),
                     "temSite": tem_site,
                     "siteUrl": website or "-"
-                }, timeout=4)
-            except Exception:
-                pass
+                }, timeout=10)
+                print("SHEETS STATUS:", r_sheet.status_code, r_sheet.text[:200])
+            except Exception as sheet_err:
+                print("ERRO SHEETS:", str(sheet_err))
 
         return jsonify(analise), 200
     except Exception as e:
