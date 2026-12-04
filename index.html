@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico Google Meu Negócio & IAs | Ellen Priscila Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08080A;
+      --card: #161217;
+      --card-hover: #1E1820;
+      --border: rgba(241, 168, 189, 0.14);
+      --border-strong: rgba(205, 97, 132, 0.45);
+      --pink-primary: #CD6184;
+      --pink-light: #F1A8BD;
+      --pink-soft: #F5C2D1;
+      --pink-dark: #4A0C22;
+      --text-main: #F4EDF0;
+      --text-muted: #AAA3A8;
+      --text-dim: #77717A;
+      --danger: #F87171;
+      --warning: #FBBF24;
+      --success: #34D399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(205, 97, 132, 0.14), transparent 55%),
+        radial-gradient(circle at 80% 100%, rgba(74, 12, 34, 0.25), transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(74, 12, 34, 0.65);
+      border: 1px solid rgba(205, 97, 132, 0.35);
+      color: var(--pink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tela 1: Busca */
+    .hero-title {
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+      color: #FFF4F7;
+    }
+
+    .hero-title span {
+      color: var(--pink-light);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--pink-soft);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: #0D0B0E;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .form-group input:focus {
+      border-color: var(--pink-primary);
+      box-shadow: 0 0 0 3px rgba(205, 97, 132, 0.18);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--pink-primary);
+      color: #FFF4F7;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 24px rgba(205, 97, 132, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: #d86d90;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: rgba(74, 12, 34, 0.35);
+      color: var(--pink-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(74, 12, 34, 0.65);
+      border-color: var(--pink-light);
+    }
+
+    .error-box {
+      display: none;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #FECACA;
+      font-size: 13px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .error-box.show {
+      display: block;
+    }
+
+    /* Tela 2: Confirmação */
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #FFF4F7;
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .places-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .place-item {
+      width: 100%;
+      text-align: left;
+      background: #0E0C10;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .place-item:hover {
+      border-color: var(--pink-primary);
+      background: var(--card-hover);
+    }
+
+    .place-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: #FFF4F7;
+      margin-bottom: 3px;
+    }
+
+    .place-addr {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .place-meta {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--pink-light);
+    }
+
+    .not-found-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px dashed rgba(241, 168, 189, 0.35);
+      color: var(--pink-light);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .not-found-btn:hover {
+      background: rgba(205, 97, 132, 0.1);
+      border-color: var(--pink-primary);
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .back-link:hover {
+      color: var(--pink-soft);
+    }
+
+    /* Tela 3: Carregamento */
+    .loading-wrap {
+      text-align: center;
+      padding: 20px 8px;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(241, 168, 189, 0.15);
+      border-top-color: var(--pink-primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .loading-steps {
+      list-style: none;
+      text-align: left;
+      max-width: 320px;
+      margin: 22px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .loading-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-dim);
+      transition: color 0.3s;
+    }
+
+    .loading-step.active {
+      color: var(--pink-soft);
+      font-weight: 500;
+    }
+
+    .loading-step.done {
+      color: var(--text-muted);
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .loading-step.active .step-dot {
+      background: var(--pink-primary);
+      box-shadow: 0 0 10px var(--pink-primary);
+    }
+
+    .loading-step.done .step-dot {
+      background: var(--success);
+    }
+
+    /* Tela 4: Relatório */
+    .report-header {
+      margin-bottom: 18px;
+    }
+
+    .report-biz-name {
+      font-size: 21px;
+      font-weight: 700;
+      color: #FFF4F7;
+      line-height: 1.25;
+    }
+
+    .report-biz-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .score-card {
+      background: #0E0C10;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .score-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .score-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .status-critico {
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .status-atencao {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warning);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .status-bom {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      transform: rotate(-90deg);
+      width: 132px;
+      height: 132px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(241, 168, 189, 0.12);
+      stroke-width: 10;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--pink-primary);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 352;
+      stroke-dashoffset: 352;
+      transition: stroke-dashoffset 1s ease;
+    }
+
+    .ring-value {
+      position: absolute;
+      text-align: center;
+    }
+
+    .ring-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      color: #FFF4F7;
+    }
+
+    .ring-den {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .subscores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .subscore-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .subscore-title {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .subscore-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pink-soft);
+    }
+
+    .found-data {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .data-chip {
+      font-size: 12px;
+      background: #0E0C10;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 10px;
+    }
+
+    .data-chip strong {
+      color: var(--text-main);
+    }
+
+    .block-heading {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pink-light);
+      margin-bottom: 10px;
+    }
+
+    .bottlenecks {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .bottleneck-item {
+      background: #0E0C10;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--pink-primary);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .bottleneck-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFF4F7;
+      margin-bottom: 4px;
+    }
+
+    .bottleneck-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .quick-action {
+      background: linear-gradient(135deg, rgba(74, 12, 34, 0.55), rgba(22, 18, 23, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .quick-action-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-tag {
+      background: rgba(205, 97, 132, 0.22);
+      border: 1px solid rgba(205, 97, 132, 0.45);
+      color: var(--pink-soft);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .quick-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #FFF4F7;
+    }
+
+    .quick-text {
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .new-analysis-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .new-analysis-link:hover {
+      color: var(--pink-soft);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand-header">
+      <div class="brand-badge">Ellen Priscila Dev • Diagnóstico Gratuito</div>
+    </div>
+
+    <div class="card">
+      <!-- TELA 1: BUSCA -->
+      <section id="screen-search" class="screen active">
+        <h1 class="hero-title">Sua empresa aparece no <span>Google e nas IAs</span>?</h1>
+        <p class="hero-sub">Descubra em segundos como o Google Maps, o ChatGPT e o Gemini enxergam o seu negócio hoje.</p>
+
+        <div id="search-error" class="error-box"></div>
+
+        <form id="search-form">
+          <div class="form-group">
+            <label for="input-nome">Nome da empresa</label>
+            <input type="text" id="input-nome" placeholder="Ex: Clínica Sorriso, Studio Bella..." required />
+          </div>
+          <div class="form-group">
+            <label for="input-cidade">Cidade</label>
+            <input type="text" id="input-cidade" placeholder="Ex: Presidente Prudente - SP" required />
+          </div>
+          <button type="submit" id="btn-buscar" class="btn-primary">
+            Analisar meu negócio gratuitamente
+          </button>
+        </form>
+      </section>
+
+      <!-- TELA 2: CONFIRMAÇÃO -->
+      <section id="screen-confirm" class="screen">
+        <h2 class="section-title">Qual dessas é a sua empresa?</h2>
+        <p class="section-sub">Selecione o perfil correto para puxarmos os dados reais do Google.</p>
+
+        <div id="places-list" class="places-list"></div>
+
+        <button type="button" id="btn-not-found" class="not-found-btn">
+          Minha empresa não apareceu na lista
+        </button>
+
+        <button type="button" id="btn-back-search" class="back-link">
+          ← Alterar nome ou cidade
+        </button>
+      </section>
+
+      <!-- TELA 3: CARREGAMENTO -->
+      <section id="screen-loading" class="screen">
+        <div class="loading-wrap">
+          <div class="spinner"></div>
+          <h2 class="loading-title">Gerando seu diagnóstico...</h2>
+          <p class="section-sub" id="loading-biz-label">Analisando dados reais</p>
+
+          <ul class="loading-steps">
+            <li class="loading-step active" id="lstep-1"><span class="step-dot"></span>Consultando Google Meu Negócio</li>
+            <li class="loading-step" id="lstep-2"><span class="step-dot"></span>Verificando site e autoridade local</li>
+            <li class="loading-step" id="lstep-3"><span class="step-dot"></span>Testando prontidão para ChatGPT e Gemini</li>
+            <li class="loading-step" id="lstep-4"><span class="step-dot"></span>Calculando nota e plano de correção</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TELA 4: RELATÓRIO -->
+      <section id="screen-report" class="screen">
+        <div class="report-header">
+          <h2 class="report-biz-name" id="rep-name">Nome da Empresa</h2>
+          <p class="report-biz-sub" id="rep-sub">Cidade • Categoria</p>
+        </div>
+
+        <div class="score-card">
+          <div class="score-top">
+            <span class="score-label">Pontuação Geral</span>
+            <span class="status-pill" id="rep-status">ATENÇÃO</span>
+          </div>
+
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 132 132">
+              <circle class="ring-bg" cx="66" cy="66" r="56"></circle>
+              <circle class="ring-fg" id="rep-ring" cx="66" cy="66" r="56"></circle>
+            </svg>
+            <div class="ring-value">
+              <div class="ring-num" id="rep-score">0</div>
+              <div class="ring-den">de 100</div>
+            </div>
+          </div>
+
+          <div class="subscores">
+            <div class="subscore-box">
+              <div class="subscore-title">Google Meu Negócio</div>
+              <div class="subscore-val" id="rep-gmn">0/100</div>
+            </div>
+            <div class="subscore-box">
+              <div class="subscore-title">Prontidão para IAs</div>
+              <div class="subscore-val" id="rep-ai">0/100</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="found-data" id="rep-found-data"></div>
+
+        <div class="block-heading">Pontos críticos identificados</div>
+        <div class="bottlenecks" id="rep-bottlenecks"></div>
+
+        <div class="quick-action">
+          <div class="quick-action-header">
+            <span class="quick-tag">Ação Rápida</span>
+            <span class="quick-label">Próximo passo recomendado</span>
+          </div>
+          <p class="quick-text" id="rep-quick-action"></p>
+        </div>
+
+        <div class="cta-stack">
+          <a id="cta-whatsapp" href="#" target="_blank" rel="noopener" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.422 1.344-1.969 1.422-.5.078-1.156.109-1.859-.109-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.375-5.141-4.578-.141-.203-1.219-1.625-1.219-3.109s.766-2.203 1.047-2.5c.266-.297.594-.375.797-.375.203 0 .391.016.563.016.188 0 .438-.063.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.625.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.422 1.5.297.141.469.125.641-.078.188-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.281.094 1.75.828 2.047.984.297.141.5.219.578.344.078.125.078.734-.172 1.438z"/>
+            </svg>
+            Quero corrigir esses pontos no WhatsApp
+          </a>
+          <a id="cta-preview" href="#" target="_blank" rel="noopener" class="btn-secondary">
+            Pedir prévia gratuita do meu site
+          </a>
+        </div>
+
+        <button type="button" id="btn-new-analysis" class="new-analysis-link">
+          Fazer nova análise
+        </button>
+      </section>
+    </div>
+
+    <p class="footer-note">Desenvolvido por Ellen Priscila Dev</p>
+  </div>
+
+  <script>
+    // COLOQUE AQUI O SEU WHATSAPP (apenas números, com 55 + DDD)
+    const WHATSAPP_NUMBER = "5518991309719";
+
+    const screens = {
+      search: document.getElementById("screen-search"),
+      confirm: document.getElementById("screen-confirm"),
+      loading: document.getElementById("screen-loading"),
+      report: document.getElementById("screen-report")
+    };
+
+    const searchForm = document.getElementById("search-form");
+    const inputNome = document.getElementById("input-nome");
+    const inputCidade = document.getElementById("input-cidade");
+    const btnBuscar = document.getElementById("btn-buscar");
+    const searchError = document.getElementById("search-error");
+    const placesList = document.getElementById("places-list");
+
+    let currentQuery = { nome: "", cidade: "" };
+    let loadingTimer = null;
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.remove("active"));
+      screens[name].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showError(msg) {
+      searchError.textContent = msg;
+      searchError.classList.add("show");
+    }
+
+    function clearError() {
+      searchError.textContent = "";
+      searchError.classList.remove("show");
+    }
+
+    // ETAPA 1: Buscar empresas reais em /api/buscar
+    searchForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const nome = inputNome.value.trim();
+      const cidade = inputCidade.value.trim();
+      if (!nome || !cidade) return;
+
+      currentQuery = { nome, cidade };
+      btnBuscar.disabled = true;
+      btnBuscar.textContent = "Buscando no Google Maps...";
+
+      try {
+        const res = await fetch("/api/buscar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nome, cidade })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Erro ao consultar o Google Maps.");
+
+        renderPlaces(data.results || []);
+        showScreen("confirm");
+      } catch (err) {
+        showError("Não foi possível buscar agora. Tente novamente em alguns segundos.");
+        console.error(err);
+      } finally {
+        btnBuscar.disabled = false;
+        btnBuscar.textContent = "Analisar meu negócio gratuitamente";
+      }
+    });
+
+    function renderPlaces(results) {
+      placesList.innerHTML = "";
+
+      if (results.length === 0) {
+        placesList.innerHTML = `
+          <div class="place-item" style="cursor: default; opacity: 0.8;">
+            <div class="place-name">Nenhum perfil encontrado para "${currentQuery.nome}"</div>
+            <div class="place-addr">Clique no botão abaixo para gerar o diagnóstico de visibilidade.</div>
+          </div>
+        `;
+        return;
+      }
+
+      results.forEach((place) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "place-item";
+        btn.innerHTML = `
+          <div class="place-name">${escapeHtml(place.name)}</div>
+          <div class="place-addr">${escapeHtml(place.address)}</div>
+          <div class="place-meta">
+            <span>★ ${place.rating ? place.rating : "Sem nota"} (${place.reviews || 0} avaliações)</span>
+            <span>•</span>
+            <span>${place.website ? "Com site" : "Sem site"}</span>
+          </div>
+        `;
+        btn.addEventListener("click", () => runAnalysis({ ...place, cidade: currentQuery.cidade, notFound: false }));
+        placesList.appendChild(btn);
+      });
+    }
+
+    document.getElementById("btn-not-found").addEventListener("click", () => {
+      runAnalysis({
+        name: currentQuery.nome,
+        cidade: currentQuery.cidade,
+        category: "Negócio Local",
+        rating: 0,
+        reviews: 0,
+        website: "",
+        notFound: true
+      });
+    });
+
+    document.getElementById("btn-back-search").addEventListener("click", () => showScreen("search"));
+    document.getElementById("btn-new-analysis").addEventListener("click", () => {
+      searchForm.reset();
+      clearError();
+      showScreen("search");
+    });
+
+    // Animação das 4 etapas de carregamento
+    function startLoadingSteps(bizName) {
+      document.getElementById("loading-biz-label").textContent = bizName;
+      const steps = [1, 2, 3, 4].map(n => document.getElementById(`lstep-${n}`));
+      steps.forEach((el, idx) => {
+        el.classList.remove("active", "done");
+        if (idx === 0) el.classList.add("active");
+      });
+
+      let current = 0;
+      clearInterval(loadingTimer);
+      loadingTimer = setInterval(() => {
+        if (current < steps.length - 1) {
+          steps[current].classList.remove("active");
+          steps[current].classList.add("done");
+          current++;
+          steps[current].classList.add("active");
+        }
+      }, 1400);
+    }
+
+    // ETAPA 2: Analisar com Gemini + salvar lead em /api/analisar
+    async function runAnalysis(bizData) {
+      showScreen("loading");
+      startLoadingSteps(bizData.name);
+
+      try {
+        const res = await fetch("/api/analisar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bizData)
+        });
+
+        const analysis = await res.json();
+        clearInterval(loadingTimer);
+
+        if (!res.ok) throw new Error(analysis.error || "Erro ao gerar diagnóstico.");
+
+        renderReport(bizData, analysis);
+        showScreen("report");
+      } catch (err) {
+        clearInterval(loadingTimer);
+        showScreen("search");
+        showError("Houve um erro ao gerar a análise com IA. Tente novamente.");
+        console.error(err);
+      }
+    }
+
+    function renderReport(biz, data) {
+      document.getElementById("rep-name").textContent = biz.name;
+      document.getElementById("rep-sub").textContent = `${biz.cidade} • ${biz.category || "Negócio Local"}`;
+
+      const score = Math.max(0, Math.min(100, Number(data.score) || 0));
+      document.getElementById("rep-score").textContent = score;
+      document.getElementById("rep-gmn").textContent = `${data.gmnScore ?? 0}/100`;
+      document.getElementById("rep-ai").textContent = `${data.aiScore ?? 0}/100`;
+
+      // Status pill + cor do anel
+      const statusEl = document.getElementById("rep-status");
+      const ringEl = document.getElementById("rep-ring");
+      const statusUpper = (data.status || "ATENÇÃO").toUpperCase();
+
+      statusEl.textContent = statusUpper;
+      statusEl.className = "status-pill";
+
+      if (statusUpper.includes("CRÍTICO") || score < 40) {
+        statusEl.classList.add("status-critico");
+        ringEl.style.stroke = "var(--danger)";
+      } else if (statusUpper.includes("BOM") || score >= 75) {
+        statusEl.classList.add("status-bom");
+        ringEl.style.stroke = "var(--success)";
+      } else {
+        statusEl.classList.add("status-atencao");
+        ringEl.style.stroke = "var(--warning)";
+      }
+
+      const circumference = 2 * Math.PI * 56; // ~352
+      ringEl.style.strokeDashoffset = circumference;
+      requestAnimationFrame(() => {
+        ringEl.style.strokeDashoffset = circumference - (score / 100) * circumference;
+      });
+
+      // Dados encontrados
+      const foundWrap = document.getElementById("rep-found-data");
+      if (biz.notFound) {
+        foundWrap.innerHTML = `
+          <span class="data-chip">Google Maps: <strong>Não encontrado</strong></span>
+          <span class="data-chip">Site próprio: <strong>Ausente</strong></span>
+        `;
+      } else {
+        const siteLabel = biz.website
+          ? (biz.website.toLowerCase().includes("instagram.com") ? "Apenas Instagram" : "Cadastrado")
+          : "Sem site";
+        foundWrap.innerHTML = `
+          <span class="data-chip">Nota Google: <strong>★ ${biz.rating || "0.0"}</strong></span>
+          <span class="data-chip">Avaliações: <strong>${biz.reviews || 0}</strong></span>
+          <span class="data-chip">Site: <strong>${siteLabel}</strong></span>
+        `;
+      }
+
+      // Gargalos
+      const bWrap = document.getElementById("rep-bottlenecks");
+      bWrap.innerHTML = "";
+      (data.bottlenecks || []).forEach(item => {
+        const div = document.createElement("div");
+        div.className = "bottleneck-item";
+        div.innerHTML = `
+          <div class="bottleneck-title">${escapeHtml(item.title)}</div>
+          <div class="bottleneck-desc">${escapeHtml(item.desc)}</div>
+        `;
+        bWrap.appendChild(div);
+      });
+
+      // Ação rápida
+      document.getElementById("rep-quick-action").textContent = data.quickAction || "";
+
+      // Links dinâmicos dos 2 botões (ambos sempre visíveis)
+      const msgWhats = encodeURIComponent(
+        `Oi Ellen! Fiz o diagnóstico da ${biz.name} (${biz.cidade}) e minha nota deu ${score}/100. Quero saber como corrigir esses pontos e aparecer melhor no Google e nas IAs.`
+      );
+      const msgPreview = encodeURIComponent(
+        `Oi Ellen! Fiz o diagnóstico da ${biz.name} e gostaria de pedir uma prévia gratuita do meu site profissional.`
+      );
+
+      document.getElementById("cta-whatsapp").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msgWhats}`;
+      document.getElementById("cta-preview").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msgPreview}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
