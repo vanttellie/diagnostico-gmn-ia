@@ -1,9 +1,14 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_file
 import json
 import os
 import requests
 
 app = Flask(__name__)
+
+@app.route('/')
+def home():
+    html_path = os.path.join(os.path.dirname(__file__), '..', 'index.html')
+    return send_file(html_path)
 
 @app.route('/api/buscar', methods=['POST'])
 def buscar():
